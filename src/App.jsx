@@ -34,13 +34,28 @@ const cheapest = (arr, key) => arr.reduce((a, b) => (key(b) < key(a) ? b : a), a
 
 function defaultSelection(d) {
     return {
-        transportId: cheapest(d.transport, (t) => t.perPerson).id,
+        transportId: d.transport?.length ? cheapest(d.transport, (t) => t.perPerson).id : 'origins',
         stayId: cheapest(d.stays, (s) => s.total).id
     };
 }
 
 function computeQuote(d, sel, opts) {
-    const transport = d.transport.find((t) => t.id === sel.transportId) || d.transport[0];
+    let transport;
+    if (meta.noTransport) {
+        transport = { id: 'none', label: 'Trasporto non incluso', perPerson: 0, estimate: false };
+    } else if (d.originCosts) {
+        const counts = opts.origCounts || {};
+        const tot = meta.origins.reduce((a, o) => a + (counts[o.id] ?? o.count) * (d.originCosts[o.id]?.perPerson || 0), 0);
+        const people = meta.origins.reduce((a, o) => a + (counts[o.id] ?? o.count), 0) || meta.guests;
+        transport = {
+            id: 'origins',
+            label: 'Treno da ' + meta.origins.map((o) => o.label).join(' / '),
+            perPerson: tot / people,
+            estimate: meta.origins.some((o) => d.originCosts[o.id]?.estimate)
+        };
+    } else {
+        transport = d.transport.find((t) => t.id === sel.transportId) || d.transport[0];
+    }
     const stay = d.stays.find((s) => s.id === sel.stayId) || d.stays[0];
     const days = opts.nights + 1;
     const transportTot = transport.perPerson * meta.guests;
@@ -95,14 +110,15 @@ export default function App() {
     const [extraPerPerson, setExtraPerPerson] = useState(saved.extraPerPerson ?? meta.extraPerPerson);
     const [budget, setBudget] = useState(saved.budget ?? meta.budgetPerPerson);
     const [foodOverride, setFoodOverride] = useState(saved.foodOverride || {});
+    const [origCounts, setOrigCounts] = useState(saved.origCounts || {});
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         localStorage.setItem(
             STORAGE_KEY,
-            JSON.stringify({ activeId, selections, nights, extraPerPerson, budget, foodOverride })
+            JSON.stringify({ activeId, selections, nights, extraPerPerson, budget, foodOverride, origCounts })
         );
-    }, [activeId, selections, nights, extraPerPerson, budget, foodOverride]);
+    }, [activeId, selections, nights, extraPerPerson, budget, foodOverride, origCounts]);
 
     const withFood = (d) => ({ ...d, foodPerDay: foodOverride[d.id] ?? d.foodPerDay });
     const selFor = (d) => ({ ...defaultSelection(d), ...(selections[d.id] || {}) });
@@ -112,17 +128,17 @@ export default function App() {
             destinations
                 .map((raw) => {
                     const d = withFood(raw);
-                    return { d: raw, q: computeQuote(d, selFor(raw), { nights, extraPerPerson }) };
+                    return { d: raw, q: computeQuote(d, selFor(raw), { nights, extraPerPerson, origCounts }) };
                 })
                 .sort((a, b) => a.q.perPerson - b.q.perPerson),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [selections, nights, extraPerPerson, foodOverride]
+        [selections, nights, extraPerPerson, foodOverride, origCounts]
     );
 
     const active = destinations.find((d) => d.id === activeId) || destinations[0];
     const activeD = withFood(active);
     const sel = selFor(active);
-    const q = computeQuote(activeD, sel, { nights, extraPerPerson });
+    const q = computeQuote(activeD, sel, { nights, extraPerPerson, origCounts });
     const maxPP = Math.max(...summaries.map((s) => s.q.perPerson), budget);
     const rank = summaries.findIndex((s) => s.d.id === active.id) + 1;
     const overBudget = q.perPerson > budget;
@@ -138,13 +154,14 @@ export default function App() {
         setExtraPerPerson(meta.extraPerPerson);
         setBudget(meta.budgetPerPerson);
         setFoodOverride({});
+        setOrigCounts({});
     };
 
     const copyQuote = async () => {
         const lines = [
             `${active.flag} PREVENTIVO ${meta.shortTitle.toUpperCase()}: ${active.name} (${meta.guests} persone)`,
             `📅 ${meta.datesLabel} (${nights} notti)`,
-            `🚆 ${q.transport.label}: ${eur(q.transport.perPerson)}/persona${q.transport.estimate ? ' (stima)' : ''}`,
+            meta.noTransport ? null : `🚆 ${q.transport.label}: ${eur(q.transport.perPerson)}/persona${q.transport.estimate ? ' (stima)' : ''}`,
             `🏠 ${q.stay.name}: ${eur(q.stayTot)} totale (${eur(q.stayTot / meta.guests)}/persona)`,
             `🍝 Cibo e spese (${q.days} giorni): ${eur(q.foodTot / meta.guests)}/persona`,
             q.localTot ? `🚌 Trasporti in loco: ${eur(q.localTot / meta.guests)}/persona` : null,
@@ -176,7 +193,7 @@ export default function App() {
                     </a>
                     <nav className="hidden md:flex items-center gap-4 text-xs font-bold text-slate-300">
                         <a href="#confronto" className="hover:text-white">Confronto</a>
-                        <a href="#trasporto" className="hover:text-white">Trasporto</a>
+                        {!meta.noTransport && <a href="#trasporto" className="hover:text-white">Trasporto</a>}
                         <a href="#alloggi" className="hover:text-white">Alloggi</a>
                         <a href="#cosa-vedere" className="hover:text-white">Cosa vedere</a>
                         <a href="#itinerario" className="hover:text-white">Itinerario</a>
@@ -234,7 +251,7 @@ export default function App() {
                                     <div className="absolute top-0 bottom-0 w-0.5 bg-red-500" style={{ left: `${(budget / maxPP) * 100}%` }} />
                                 </div>
                                 <div className="text-[11px] text-slate-500">
-                                    {s.q.transport.label} {eur(s.q.transport.perPerson)} • alloggio {eur(s.q.stayTot / meta.guests)} • cibo {eur(s.q.foodTot / meta.guests)}
+                                    {!meta.noTransport && <>{s.q.transport.label} {eur(s.q.transport.perPerson)} • </>}alloggio {eur(s.q.stayTot / meta.guests)} • cibo {eur(s.q.foodTot / meta.guests)}
                                     {s.d.estimateOnly && ' • ⚠️ dati in parte stimati'}
                                 </div>
                             </button>
@@ -291,11 +308,34 @@ export default function App() {
                 </section>
 
                 {/* TRASPORTO */}
-                <section id="trasporto" className="space-y-4 scroll-mt-20">
+                {!meta.noTransport && <section id="trasporto" className="space-y-4 scroll-mt-20">
                     <h2 className="text-2xl font-extrabold flex items-center gap-2"><Plane className="w-6 h-6 text-indigo-600" /> {meta.transportTitle}</h2>
                     <p className="text-xs text-slate-500">{meta.transportNote}</p>
+                    {active.originCosts && (
+                        <div className="rounded-2xl border border-indigo-200 bg-white p-4 space-y-3">
+                            <div className="text-sm font-extrabold text-indigo-900">Quanti partono da ciascuna zona? (modificabile)</div>
+                            <div className="grid sm:grid-cols-3 gap-3">
+                                {meta.origins.map((o) => {
+                                    const c = active.originCosts[o.id] || {};
+                                    return (
+                                        <div key={o.id} className="rounded-xl border border-slate-200 p-3 bg-slate-50">
+                                            <div className="flex items-center justify-between gap-2">
+                                                <div className="font-extrabold text-sm">{o.label}</div>
+                                                <input type="number" min="0" max={meta.guests} value={origCounts[o.id] ?? o.count} onChange={(e) => setOrigCounts((s) => ({ ...s, [o.id]: Number(e.target.value) || 0 }))} className="w-14 rounded-lg border border-indigo-300 bg-white px-2 py-1 text-sm font-bold" />
+                                            </div>
+                                            <div className="text-2xl font-black text-indigo-700 mt-1">{eur(c.perPerson || 0)}</div>
+                                            <div className="text-[10px] text-slate-500">a persona A/R • {c.time}</div>
+                                            <div className="mt-1"><Badge ok={!c.estimate}>{c.estimate ? 'Stima' : 'Verificato'}</Badge></div>
+                                            {c.source && <div className="text-[10px] text-slate-400 mt-1">{c.source}</div>}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            <div className="text-xs text-slate-600">Media pesata sul gruppo: <b>{eur(q.transport.perPerson)}</b> a persona.</div>
+                        </div>
+                    )}
                     <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {active.transport.map((t) => {
+                        {(active.transport || []).map((t) => {
                             const on = q.transport.id === t.id;
                             return (
                                 <button
@@ -327,7 +367,7 @@ export default function App() {
                         })}
                     </div>
                     {active.transferNote && <p className="text-xs text-slate-600 bg-white rounded-xl border border-slate-200 p-3"><MapPin className="inline w-3.5 h-3.5 mr-1" />{active.transferNote}</p>}
-                </section>
+                </section>}
 
                 {/* ALLOGGI */}
                 <section id="alloggi" className="space-y-4 scroll-mt-20">
@@ -436,11 +476,11 @@ export default function App() {
                                         {summaries.map((s) => <option key={s.d.id} value={s.d.id}>{s.d.name} • {eur(s.q.perPerson)}/p</option>)}
                                     </select>
                                 </label>
-                                <label className="flex flex-col gap-1 font-semibold text-slate-600">Trasporto
+                                {!active.originCosts && !meta.noTransport && <label className="flex flex-col gap-1 font-semibold text-slate-600">Trasporto
                                     <select value={q.transport.id} onChange={(e) => setSel({ transportId: e.target.value })} className="rounded-lg border border-indigo-300 bg-white px-2 py-2 text-sm font-bold">
                                         {active.transport.map((t) => <option key={t.id} value={t.id}>{t.label} • {eur(t.perPerson)}/p</option>)}
                                     </select>
-                                </label>
+                                </label>}
                                 <label className="flex flex-col gap-1 font-semibold text-slate-600">Alloggio
                                     <select value={q.stay.id} onChange={(e) => setSel({ stayId: e.target.value })} className="rounded-lg border border-indigo-300 bg-white px-2 py-2 text-sm font-bold">
                                         {active.stays.map((s) => <option key={s.id} value={s.id}>{s.name} • {eur(stayTotal(s, nights) / meta.guests)}/p</option>)}
@@ -464,7 +504,7 @@ export default function App() {
                             <table className="w-full text-sm">
                                 <tbody className="divide-y divide-slate-100">
                                     {[
-                                        ['✈️', q.transport.label, q.transportTot],
+                                        meta.noTransport ? null : ['✈️', q.transport.label, q.transportTot],
                                         ['🏠', `${q.stay.name} (${nights} notti)`, q.stayTot],
                                         ['🍝', `Cibo e spese (${q.days} giorni × ${activeD.foodPerDay}€)`, q.foodTot],
                                         q.localTot ? ['🚌', 'Trasporti in loco', q.localTot] : null,

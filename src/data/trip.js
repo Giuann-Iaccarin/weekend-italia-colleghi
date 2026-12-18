@@ -4,314 +4,85 @@ const trip = {
     "departure": "Napoli (NAP)",
     "lastUpdated": "Aggiornato il 18 dicembre 2026",
     "slug": "weekend-italia",
-    "title": "Weekend in Italia con i colleghi",
-    "shortTitle": "Weekend Italia",
+    "title": "Weekend in centro Italia con i colleghi",
+    "shortTitle": "Weekend centro Italia",
     "guests": 8,
     "nights": 2,
     "rooms": 4,
     "checkin": "2027-05-07",
     "checkout": "2027-05-09",
+    "noTransport": true,
     "datesLabel": "Ven 7 – Dom 9 Maggio 2027",
-    "budgetPerPerson": 200,
+    "budgetPerPerson": 150,
     "extraPerPerson": 10,
     "gradient": "from-teal-700 via-emerald-700 to-slate-900",
-    "description": "Confronto di 4 mete in Italia (esclusi Bologna e Napoli) per 8 colleghi: trasporto con 2 auto o treno, alloggio, cibo, itinerario del weekend e preventivo componibile.",
-    "priceSources": "Alloggi: Booking.com per 8 adulti, 2 notti (verificati il 18 dic 2026). Trasporto, carburante, pedaggi e treni: stime, tranne il pedaggio Napoli-Bari verificato.",
-    "stayCriteria": "Appartamenti con voto alto per 8 adulti (1 casa da 8 posti oppure 2 appartamenti da 4), prezzo totale più basso, cancellazione gratuita dove disponibile.",
-    "transportTitle": "Come arrivare da Napoli",
-    "transportNote": "Prezzo = andata e ritorno a persona. Auto: 2 auto da 4, carburante e pedaggi divisi. Le tariffe treno/bus sono stime.",
-    "recommendation": "Bari ha il miglior equilibrio (~90 € a persona tra viaggio e alloggio, 3 ore di auto, cancellazione gratuita). Lecce costa quasi uguale con un unico appartamento da 8, ma sono 5 ore di viaggio. Roma costa il doppio.",
-    "itineraryNote": "Itinerario indicativo in auto: partenza venerdì pomeriggio, rientro domenica sera.",
-    "footer": "Prezzi controllati il 18 dicembre 2026: possono cambiare. Non è una prenotazione."
+    "description": "Siamo sparsi tra nord, centro e sud: 5 città del centro Italia (esclusi Bologna e Napoli) a confronto per 8 colleghi. Conta solo il posto: alloggio, cibo, cosa vedere, itinerario del weekend e preventivo. I trasporti non sono inclusi: ognuno arriva da sé.",
+    "priceSources": "Alloggi: Booking.com per 8 adulti (4 camere), 2 notti, IVA e tassa di soggiorno incluse, verificati il 18 dic 2026. Cibo e spese: stime. Trasporti esclusi.",
+    "stayCriteria": "Hotel, aparthotel o appartamenti per 8 adulti (4 camere) con voto buono e prezzo totale più basso. Cancellazione non verificata: controllala sul link Booking prima di prenotare.",
+    "transportTitle": "",
+    "transportNote": "",
+    "recommendation": "Arezzo (alloggio per 8 da 488 euro, circa 61 euro a testa) o Orvieto (545 euro, 68 a testa e piu scenografica) sono i migliori per il budget; Perugia se si vuole piu vita notturna; Firenze solo se si accetta circa 100 euro a testa di alloggio. Treni non inclusi come richiesto. Cancellazione non verificata: controllare sui link.",
+    "itineraryNote": "Itinerario indicativo: ognuno arriva venerdì sera o sabato mattina e riparte domenica.",
+    "footer": "Alloggi controllati il 18 dicembre 2026: possono cambiare. Non è una prenotazione."
   },
   "destinations": [
     {
-      "id": "bari",
-      "name": "Bari",
-      "country": "Puglia",
+      "id": "arezzo",
+      "name": "Arezzo",
+      "country": "Toscana",
       "flag": "🇮🇹",
-      "why": "Vicina (256 km), pedaggio verificato ~20 euro, alloggi economici, cibo da strada ottimo",
+      "why": "Il piu economico trovato: alloggi per 8 da circa 490 euro totali. Posizione centrale tra nord e sud, citta piccola e vivibile.",
       "vibe": "",
       "carNeeded": false,
-      "foodPerDay": 38,
-      "foodNote": "35-40 euro/persona (panzerotti, orecchiette, focaccia, crudo di mare)",
-      "localPerPerson": 5,
+      "foodPerDay": 40,
+      "foodNote": "stima 35-45 euro a persona al giorno (trattorie toscane, menu fisso 15-25)",
+      "localPerPerson": 0,
       "transferNote": "",
-      "bookingQuery": "Bari",
+      "bookingQuery": "Arezzo",
       "highlights": [
-        "Bari Vecchia e orecchiette di Strada Arco Basso",
-        "Basilica di San Nicola e lungomare",
-        "Polignano a Mare (30 min) o Monopoli"
+        "Piazza Grande e Pieve di Santa Maria",
+        "Basilica di San Francesco con gli affreschi di Piero della Francesca",
+        "Cattedrale e Fortezza Medicea"
       ],
       "pros": [
-        "Alloggio e viaggio entrambi bassi",
-        "Solo ~3h di auto",
-        "Sistemazione verificata con cancellazione gratuita"
+        "Costo alloggio piu basso",
+        "Citta compatta e tranquilla",
+        "Cucina toscana a prezzi onesti"
       ],
       "cons": [
-        "Alloggio combo di 2 appartamenti (non 1 unico per 8)",
-        "Treno meno conveniente dell'auto"
+        "Meno nota, meno vita notturna",
+        "Gli alloggi piu economici sono fuori dal centro storico"
       ],
-      "transport": [
-        {
-          "id": "t0",
-          "label": "Auto x2 (4+4)",
-          "detail": "256 km, A16+A14, 512 km A/R; carburante ~65 euro/auto (stima 7 L/100, 1,8 euro/L) + pedaggio 2x20,20",
-          "perPerson": 26,
-          "estimate": true,
-          "source": "unipolmove/telepass calcolo pedaggio; carburante stima",
-          "url": null
-        },
-        {
-          "id": "t1",
-          "label": "Treno Intercity/Frecciarossa",
-          "detail": "~1h45-3h, ~25-35 euro a tratta",
-          "perPerson": 55,
-          "estimate": true,
-          "source": "stima, non verificato su Trenitalia/Italo",
-          "url": null
-        }
-      ],
+      "transport": [],
       "stays": [
         {
           "id": "s0",
-          "name": "Bovio28studios (2 appartamenti da 4 posti, ~244+264)",
-          "type": "2 appartamenti",
-          "rating": 9.4,
-          "total": 508,
-          "cancellation": "gratuita fino al 1 mag 2027 (tariffe Flexible)",
-          "url": "https://www.booking.com/hotel/it/bovio28studios.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
-          "estimate": false
-        },
-        {
-          "id": "s1",
-          "name": "Villa Memena (4 camere/8 adulti)",
-          "type": "appartamento",
-          "rating": 9.6,
-          "total": 652,
-          "cancellation": "da verificare",
-          "url": "https://www.booking.com/hotel/it/villa-memena.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
-          "estimate": false
-        },
-        {
-          "id": "s2",
-          "name": "Rossani Suites&Aparts",
-          "type": "appartamento",
-          "rating": 9.2,
-          "total": 698,
-          "cancellation": "da verificare",
-          "url": "https://www.booking.com/hotel/it/rossani-suites-aparts.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
-          "estimate": false
-        }
-      ],
-      "itinerary": [
-        {
-          "title": "Venerdì 7 maggio",
-          "steps": [
-            "Partenza pomeriggio/sera da Napoli",
-            "Cena in centro, passeggiata Bari Vecchia"
-          ]
-        },
-        {
-          "title": "Sabato 8 maggio",
-          "steps": [
-            "Mattina Bari Vecchia + San Nicola",
-            "Pranzo panzerotti",
-            "Pomeriggio Polignano a Mare, tramonto",
-            "Cena e serata a Bari"
-          ]
-        },
-        {
-          "title": "Domenica 9 maggio",
-          "steps": [
-            "Lungomare e Murat",
-            "Pranzo",
-            "Rientro a Napoli nel pomeriggio"
-          ]
-        }
-      ],
-      "estimateOnly": false
-    },
-    {
-      "id": "lecce",
-      "name": "Lecce",
-      "country": "Puglia",
-      "flag": "🇮🇹",
-      "why": "Alloggio piu economico trovato, unico appartamento da 8 posti, citta barocca",
-      "vibe": "",
-      "carNeeded": false,
-      "foodPerDay": 32,
-      "foodNote": "30-35 euro/persona (rustici, pasticciotto, pucce)",
-      "localPerPerson": 5,
-      "transferNote": "",
-      "bookingQuery": "Lecce",
-      "highlights": [
-        "Centro barocco: Santa Croce, Piazza Duomo",
-        "Anfiteatro romano",
-        "Otranto o Gallipoli (45 min) in giornata"
-      ],
-      "pros": [
-        "Alloggio piu basso (486 per 8, appartamento unico)",
-        "Tanto da vedere"
-      ],
-      "cons": [
-        "Viaggio lungo (5h per tratta) per un weekend",
-        "Pedaggi non verificati"
-      ],
-      "transport": [
-        {
-          "id": "t0",
-          "label": "Auto x2 (4+4)",
-          "detail": "~410 km a tratta, ~5h; carburante ~100/auto + pedaggi A16/A14 ~25 a tratta (stima, Napoli-Lecce non trovato)",
-          "perPerson": 36,
-          "estimate": true,
-          "source": "stima",
-          "url": null
-        },
-        {
-          "id": "t1",
-          "label": "Bus (FlixBus/simili)",
-          "detail": "~8-21 euro a tratta, ~6h",
-          "perPerson": 35,
-          "estimate": true,
-          "source": "Omio/Kombo medie, stima",
-          "url": null
-        },
-        {
-          "id": "t2",
-          "label": "Treno",
-          "detail": "media ~37-46 euro a tratta, 5-6h",
-          "perPerson": 80,
-          "estimate": true,
-          "source": "Omio/Kombo media, stima",
-          "url": null
-        }
-      ],
-      "stays": [
-        {
-          "id": "s0",
-          "name": "Home Marlu Barocca (appartamento 5 camere, 8 posti)",
-          "type": "appartamento",
-          "rating": 9.4,
-          "total": 486,
-          "cancellation": "gratuita fino al 29 apr 2027",
-          "url": "https://www.booking.com/hotel/it/home-marlu-barocca.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR&highlighted_blocks=1302399501_403110027_0_0_0",
-          "estimate": false
-        },
-        {
-          "id": "s1",
-          "name": "Lecce Stazione Centrale (4 camere)",
-          "type": "B&B",
-          "rating": 8.0,
-          "total": 480,
-          "cancellation": "gratuita fino al 7 mag (stanze verificate singolarmente, totale da ricomporre)",
-          "url": "https://www.booking.com/hotel/it/lecce-stazione-centrale.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
-          "estimate": false
-        },
-        {
-          "id": "s2",
-          "name": "WHITEHOUSE",
-          "type": "B&B",
+          "name": "Residence Peloni",
+          "type": "Aparthotel",
           "rating": 8.4,
-          "total": 600,
-          "cancellation": "da verificare",
-          "url": "https://www.booking.com/hotel/it/whitehouse-lecce.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
-          "estimate": false
-        }
-      ],
-      "itinerary": [
-        {
-          "title": "Venerdì 7 maggio",
-          "steps": [
-            "Partenza tardo pomeriggio",
-            "Cena in centro"
-          ]
-        },
-        {
-          "title": "Sabato 8 maggio",
-          "steps": [
-            "Mattina centro barocco",
-            "Pranzo",
-            "Pomeriggio Otranto/Gallipoli",
-            "Cena e aperitivo"
-          ]
-        },
-        {
-          "title": "Domenica 9 maggio",
-          "steps": [
-            "Mattina Chiese e mercati",
-            "Pranzo",
-            "Rientro (5h)"
-          ]
-        }
-      ],
-      "estimateOnly": false
-    },
-    {
-      "id": "matera",
-      "name": "Matera",
-      "country": "Basilicata",
-      "flag": "🇮🇹",
-      "why": "Unesco, 230 km da Napoli, casa vacanze da 8 posti",
-      "vibe": "",
-      "carNeeded": false,
-      "foodPerDay": 32,
-      "foodNote": "30-35 euro/persona",
-      "localPerPerson": 5,
-      "transferNote": "",
-      "bookingQuery": "Matera",
-      "highlights": [
-        "Sassi di Matera",
-        "Chiese rupestri e Murgia",
-        "Belvedere Murgia Timone"
-      ],
-      "pros": [
-        "Meta suggestiva",
-        "Casa unica per 8, voto 9.7"
-      ],
-      "cons": [
-        "Serve auto, nessun treno diretto",
-        "Alloggio piu caro di Lecce/Bari"
-      ],
-      "transport": [
-        {
-          "id": "t0",
-          "label": "Auto x2 (4+4)",
-          "detail": "~230 km a tratta (A16 + Bradanica, pedaggi ridotti); ~60 carburante + ~20 pedaggi per auto (stima)",
-          "perPerson": 20,
-          "estimate": true,
-          "source": "stima",
-          "url": null
-        },
-        {
-          "id": "t1",
-          "label": "Bus",
-          "detail": "nessun treno diretto da Napoli; bus con cambio, prezzo non verificato",
-          "perPerson": 40,
-          "estimate": true,
-          "source": "stima",
-          "url": null
-        }
-      ],
-      "stays": [
-        {
-          "id": "s0",
-          "name": "A Matera Sotto i pini (casa 3 camere, 8 posti)",
-          "type": "casa vacanze",
-          "rating": 9.7,
-          "total": 598,
-          "cancellation": "gratuita fino al 29 apr 2027 (tariffa 598; 692 con tassa piu alta)",
-          "url": "https://www.booking.com/hotel/it/a-matera-quot-sotto-i-pini-quot.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR&highlighted_blocks=325608501_115154732_5_0_0",
+          "total": 488,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/residence-peloni.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
           "estimate": false
         },
         {
           "id": "s1",
-          "name": "Frammenti",
-          "type": "affittacamere",
-          "rating": 9.2,
-          "total": 739,
-          "cancellation": "da verificare",
-          "url": "https://www.booking.com/hotel/it/frammenti-residence.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "name": "Residence Le Corniole",
+          "type": "Aparthotel",
+          "rating": 7.6,
+          "total": 548,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/residence-le-corniole.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s2",
+          "name": "Hotel Cecco",
+          "type": "Hotel 2 stelle",
+          "rating": 8.1,
+          "total": 666,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/cecco.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
           "estimate": false
         }
       ],
@@ -319,74 +90,266 @@ const trip = {
         {
           "title": "Venerdì 7 maggio",
           "steps": [
-            "Partenza pomeriggio",
-            "Cena nei Sassi"
+            "Arrivo nel pomeriggio, check-in",
+            "Passeggiata in Corso Italia e Piazza Grande",
+            "Cena in trattoria, bistecca o tagliatelle al ragu bianco"
           ]
         },
         {
           "title": "Sabato 8 maggio",
           "steps": [
-            "Sassi e Cattedrale",
-            "Pranzo",
-            "Chiese rupestri",
-            "Cena"
+            "Mattina: Basilica di San Francesco e Piero della Francesca (prenotare)",
+            "Pranzo in centro",
+            "Pomeriggio: Duomo, Fortezza Medicea, Passeggio del Prato",
+            "Sera: aperitivo e cena in Piazza Grande"
           ]
         },
         {
           "title": "Domenica 9 maggio",
           "steps": [
-            "Belvedere Murgia",
-            "Rientro"
+            "Mattina: Pieve e Casa di Vasari",
+            "Pranzo tipico",
+            "Partenza nel pomeriggio"
           ]
         }
       ],
       "estimateOnly": false
     },
     {
-      "id": "roma",
-      "name": "Roma",
-      "country": "Lazio",
+      "id": "orvieto",
+      "name": "Orvieto",
+      "country": "Umbria",
       "flag": "🇮🇹",
-      "why": "Termine di confronto: trasporto economico ma alloggio costoso",
+      "why": "Citta su rupe di tufo a meta strada tra Roma e Firenze, ottima per un weekend di gruppo; B&B centrali per 8 da circa 545 euro.",
+      "vibe": "",
+      "carNeeded": false,
+      "foodPerDay": 40,
+      "foodNote": "stima 35-45 euro a persona al giorno",
+      "localPerPerson": 0,
+      "transferNote": "",
+      "bookingQuery": "Orvieto",
+      "highlights": [
+        "Duomo di Orvieto",
+        "Orvieto Underground e Pozzo di San Patrizio",
+        "Passeggiata sulle mura e Rupe"
+      ],
+      "pros": [
+        "Molto scenografica, tutta a piedi",
+        "Ottime recensioni degli alloggi",
+        "Equidistante tra nord e sud"
+      ],
+      "cons": [
+        "Meno cose da fare di una citta grande",
+        "Parcheggio/risalita in centro da pianificare"
+      ],
+      "transport": [],
+      "stays": [
+        {
+          "id": "s0",
+          "name": "La Casa Di Tufo",
+          "type": "B&B",
+          "rating": 8.9,
+          "total": 545,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/b-orvieto4.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s1",
+          "name": "Casa Vera Affittacamere Appartamenti",
+          "type": "Affittacamere",
+          "rating": 9.3,
+          "total": 741,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/casa-vera-b-amp-b-affittacamere.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s2",
+          "name": "Orvieto Residence",
+          "type": "Aparthotel",
+          "rating": 8.6,
+          "total": 775,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/orvieto-residence.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Venerdì 7 maggio",
+          "steps": [
+            "Arrivo e check-in",
+            "Passeggiata in centro, Piazza del Popolo",
+            "Cena con umbricelli e vino Orvieto Classico"
+          ]
+        },
+        {
+          "title": "Sabato 8 maggio",
+          "steps": [
+            "Mattina: Duomo e Museo dell'Opera",
+            "Pranzo in trattoria",
+            "Pomeriggio: Orvieto Underground e Pozzo di San Patrizio",
+            "Sera: cena in centro"
+          ]
+        },
+        {
+          "title": "Domenica 9 maggio",
+          "steps": [
+            "Mattina: Torre del Moro e passeggiata Rupe",
+            "Pranzo",
+            "Partenza"
+          ]
+        }
+      ],
+      "estimateOnly": false
+    },
+    {
+      "id": "perugia",
+      "name": "Perugia",
+      "country": "Umbria",
+      "flag": "🇮🇹",
+      "why": "Capoluogo umbro, vivace e con vita notturna universitaria, in posizione centralissima; alloggi per 8 da circa 630 euro.",
+      "vibe": "",
+      "carNeeded": false,
+      "foodPerDay": 42,
+      "foodNote": "stima 35-50 euro a persona al giorno",
+      "localPerPerson": 0,
+      "transferNote": "",
+      "bookingQuery": "Perugia",
+      "highlights": [
+        "Corso Vannucci, Fontana Maggiore e Galleria Nazionale dell'Umbria",
+        "Acquedotto medievale e Rocca Paolina",
+        "Assisi in gita (mezza giornata)"
+      ],
+      "pros": [
+        "Piu vita e locali",
+        "Tanti alloggi e servizi",
+        "Molto centrale in Italia"
+      ],
+      "cons": [
+        "Centro in salita",
+        "Alloggi piu cari di Arezzo e Orvieto"
+      ],
+      "transport": [],
+      "stays": [
+        {
+          "id": "s0",
+          "name": "Le Stanze di Galileo - Etruria Collection",
+          "type": "Appartamenti",
+          "rating": 8.6,
+          "total": 628,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/le-stanze-di-galileo.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s1",
+          "name": "Hotel Montebello Park",
+          "type": "Hotel 3 stelle",
+          "rating": 8.4,
+          "total": 735,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/montebello-park.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s2",
+          "name": "Hotel Bonazzi",
+          "type": "Hotel 3 stelle",
+          "rating": 7.8,
+          "total": 794,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/hotelbonazzi.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Venerdì 7 maggio",
+          "steps": [
+            "Arrivo e check-in",
+            "Corso Vannucci e Fontana Maggiore",
+            "Cena e aperitivo nel centro"
+          ]
+        },
+        {
+          "title": "Sabato 8 maggio",
+          "steps": [
+            "Mattina: Galleria Nazionale e Cattedrale",
+            "Pranzo (strangozzi al tartufo)",
+            "Pomeriggio: Rocca Paolina e Acquedotto",
+            "Sera: locali in centro"
+          ]
+        },
+        {
+          "title": "Domenica 9 maggio",
+          "steps": [
+            "Mattina: gita ad Assisi o Pozzo Etrusco",
+            "Pranzo",
+            "Partenza"
+          ]
+        }
+      ],
+      "estimateOnly": false
+    },
+    {
+      "id": "siena",
+      "name": "Siena",
+      "country": "Toscana",
+      "flag": "🇮🇹",
+      "why": "Citta d'arte iconica; con alloggio fuori mura si trova per 8 da circa 660-730 euro.",
       "vibe": "",
       "carNeeded": false,
       "foodPerDay": 45,
-      "foodNote": "40-50 euro/persona",
-      "localPerPerson": 10,
+      "foodNote": "stima 40-50 euro a persona al giorno",
+      "localPerPerson": 0,
       "transferNote": "",
-      "bookingQuery": "Roma",
+      "bookingQuery": "Siena",
       "highlights": [
-        "Centro storico",
-        "Trastevere",
-        "Vaticano"
+        "Piazza del Campo e Torre del Mangia",
+        "Duomo e Libreria Piccolomini",
+        "Passeggiata sulle mura e Fortezza Medicea"
       ],
       "pros": [
-        "Viaggio breve"
+        "Citta d'arte di primo livello",
+        "Centro tutto pedonale",
+        "Buoni alloggi con parcheggio gratuito"
       ],
       "cons": [
-        "Alloggio circa il doppio (>=1032 euro)",
-        "Tassa di soggiorno alta"
+        "Piu turistica e piu cara per mangiare",
+        "Maggio e alta stagione"
       ],
-      "transport": [
-        {
-          "id": "t0",
-          "label": "Treno regionale/Frecce",
-          "detail": "~1h10-2h40, ~12-30 euro a tratta",
-          "perPerson": 50,
-          "estimate": true,
-          "source": "stima non verificata",
-          "url": null
-        }
-      ],
+      "transport": [],
       "stays": [
         {
           "id": "s0",
-          "name": "Numa Rome Verso (aparthotel)",
-          "type": "aparthotel",
-          "rating": 9.1,
-          "total": 1032,
-          "cancellation": "da verificare",
-          "url": "https://www.booking.com/hotel/it/numa-roma-verso.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "name": "Porta Pispini Residence",
+          "type": "Aparthotel",
+          "rating": 7.8,
+          "total": 663,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/porta-pispini-residence.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s1",
+          "name": "Villa Socini",
+          "type": "Affittacamere",
+          "rating": null,
+          "total": 688,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/villa-socini.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": true
+        },
+        {
+          "id": "s2",
+          "name": "Villa Montarioso",
+          "type": "Hotel 3 stelle",
+          "rating": 8.6,
+          "total": 694,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/villa-montarioso.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
           "estimate": false
         }
       ],
@@ -394,24 +357,116 @@ const trip = {
         {
           "title": "Venerdì 7 maggio",
           "steps": [
-            "Treno serale",
-            "Cena a Trastevere"
+            "Arrivo e check-in",
+            "Piazza del Campo al tramonto",
+            "Cena con pici e vino Chianti"
           ]
         },
         {
           "title": "Sabato 8 maggio",
           "steps": [
-            "Colosseo/Fori",
+            "Mattina: Duomo, Libreria Piccolomini, Museo dell'Opera",
             "Pranzo",
-            "Pantheon, Navona",
-            "Cena"
+            "Pomeriggio: Torre del Mangia, Palazzo Pubblico",
+            "Sera: cena nel centro"
           ]
         },
         {
           "title": "Domenica 9 maggio",
           "steps": [
-            "Vaticano o Villa Borghese",
-            "Rientro"
+            "Mattina: Basilica di San Domenico e Fortezza",
+            "Pranzo",
+            "Partenza"
+          ]
+        }
+      ],
+      "estimateOnly": false
+    },
+    {
+      "id": "firenze",
+      "name": "Firenze",
+      "country": "Toscana",
+      "flag": "🇮🇹",
+      "why": "Piu collegata e con piu cose da fare, ma alloggi per 8 da circa 790 euro (il piu caro del gruppo) e tassa di soggiorno alta.",
+      "vibe": "",
+      "carNeeded": false,
+      "foodPerDay": 52,
+      "foodNote": "stima 45-60 euro a persona al giorno",
+      "localPerPerson": 0,
+      "transferNote": "",
+      "bookingQuery": "Firenze",
+      "highlights": [
+        "Duomo, Battistero e Cupola del Brunelleschi",
+        "Galleria degli Uffizi e Ponte Vecchio",
+        "Piazzale Michelangelo al tramonto"
+      ],
+      "pros": [
+        "Massima offerta di cose da fare",
+        "Citta piu facile da raggiungere da tutti",
+        "Locali e ristoranti per ogni budget"
+      ],
+      "cons": [
+        "Alloggio piu caro",
+        "Maggio molto affollato, prenotare musei",
+        "Tassa di soggiorno alta (circa 96 euro totali)"
+      ],
+      "transport": [],
+      "stays": [
+        {
+          "id": "s0",
+          "name": "Coco Places Apartments Santa Maria Novella",
+          "type": "Appartamenti",
+          "rating": 8.5,
+          "total": 789,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/coco-places-santa-maria-novella-centro-storico.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s1",
+          "name": "Residence Leopoldo",
+          "type": "Aparthotel",
+          "rating": 9.3,
+          "total": 824,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/residence-leopoldo.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        },
+        {
+          "id": "s2",
+          "name": "Affittacamere Vanessa",
+          "type": "Affittacamere",
+          "rating": 8.7,
+          "total": 980,
+          "cancellation": "Cancellazione non verificata: controllare sul link prima di prenotare",
+          "url": "https://www.booking.com/hotel/it/affittacamere-vanessa.html?aid=8132308&checkin=2027-05-07&checkout=2027-05-09&no_rooms=4&group_adults=8&selected_currency=EUR",
+          "estimate": false
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Venerdì 7 maggio",
+          "steps": [
+            "Arrivo e check-in",
+            "Centro storico: Duomo e Piazza della Signoria",
+            "Cena in trattoria in Oltrarno"
+          ]
+        },
+        {
+          "title": "Sabato 8 maggio",
+          "steps": [
+            "Mattina: Uffizi (prenotare)",
+            "Pranzo da panino al mercato di San Lorenzo",
+            "Pomeriggio: Ponte Vecchio, Palazzo Pitti",
+            "Tramonto a Piazzale Michelangelo"
+          ]
+        },
+        {
+          "title": "Domenica 9 maggio",
+          "steps": [
+            "Mattina: Cupola o Accademia",
+            "Pranzo",
+            "Partenza"
           ]
         }
       ],
